@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Review</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --page-bg: #f7f2ea;
+            --page-bg-deep: #efe7db;
+            --panel: #fffaf4;
+            --panel-strong: #f3ebdf;
+            --border: #d9c7a5;
+            --text: #171613;
+            --muted: #5d5753;
+            --forest: #173b34;
+            --forest-strong: #102d28;
+            --forest-soft: rgba(23, 59, 52, 0.12);
+            --brass: #b8925d;
+            --brass-soft: rgba(184, 146, 93, 0.12);
+            --espresso: #231f1b;
+        }
+
+        * {
+            font-family: "Sora", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-deep) 100%);
+            color: var(--text);
+        }
+
+        .bg-zinc-950,
+        .bg-zinc-900,
+        .bg-zinc-800,
+        .bg-zinc-700,
+        .bg-zinc-600,
+        .bg-black,
+        .bg-red-600,
+        .bg-red-700,
+        .bg-red-500,
+        .bg-red-950 {
+            background-color: var(--panel) !important;
+        }
+
+        .border-zinc-800,
+        .border-zinc-700,
+        .border-zinc-900,
+        .border-red-500,
+        .border-red-700,
+        .border-red-900,
+        .border-zinc-600 {
+            border-color: var(--border) !important;
+        }
+
+        .text-zinc-100,
+        .text-zinc-200,
+        .text-zinc-300,
+        .text-zinc-400,
+        .text-zinc-500,
+        .text-zinc-600,
+        .text-zinc-700,
+        .text-white,
+        .text-zinc-800,
+        .text-zinc-900 {
+            color: var(--muted) !important;
+        }
+
+        .text-red-500,
+        .text-red-600,
+        .text-red-400,
+        .text-red-300 {
+            color: var(--forest) !important;
+        }
+
+        .hover\:text-red-500:hover,
+        .hover\:text-red-600:hover,
+        .hover\:text-red-400:hover,
+        .hover\:bg-red-700:hover,
+        .hover\:bg-red-500:hover,
+        .hover\:border-red-500:hover {
+            color: var(--forest-strong) !important;
+            background-color: var(--forest-soft) !important;
+            border-color: var(--forest) !important;
+        }
+
+        a, p, span, li, label, input, textarea, select, button {
+            letter-spacing: 0.01em;
+        }
+
+        ::selection {
+            background: rgba(23, 59, 52, 0.12);
+            color: var(--espresso);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-[#f7f2ea] text-[#171613]">
+
+    <!-- NAVBAR -->
+    <nav class="border-b border-[#d7ded5] bg-[#f8f5f1] shadow-[0_2px_12px_rgba(23,22,19,0.04)]">
+
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+
+            <!-- LOGO -->
+            <a href="{% url 'homepage' %}"
+               class="text-2xl font-black tracking-[0.15em] text-[#171613] uppercase">
+                BOOK<span class="text-[#2f4339]">REVIEW</span>
+            </a>
+
+
+            <!-- DESKTOP NAVIGATION -->
+            <div class="hidden items-center gap-8 md:flex">
+
+                <a href="{% url 'homepage' %}"
+                   class="text-xs font-bold uppercase tracking-[0.22em] text-[#4e544f] transition hover:text-[#2f4339]">
+                    Home
+                </a>
+
+                <a href="{% url 'books' %}"
+                   class="text-xs font-bold uppercase tracking-[0.22em] text-[#4e544f] transition hover:text-[#2f4339]">
+                    Books
+                </a>
+
+                {% if not request.user.is_authenticated %}
+
+                <a href="{% url 'sign_in' %}"
+                   class="text-xs font-bold uppercase tracking-[0.22em] text-[#4e544f] transition hover:text-[#2f4339]">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}"
+                   class="rounded-full bg-[#2f4339] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.22em] text-[#f7f4f0] transition hover:bg-[#213227]">
+                    Register
+                </a>
+
+                {% endif %}
+
+
+                {% if request.user.is_authenticated %}
+
+                <a href="{% url 'sign_out' %}"
+                   class="rounded-full bg-[#2f4339] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.22em] text-[#f7f4f0] transition hover:bg-[#213227]">
+                    Logout
+                </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- MOBILE BUTTON -->
+            <button
+                id="menu-button"
+                type="button"
+                class="rounded-lg border border-zinc-700 px-3 py-2 text-zinc-300 md:hidden">
+
+                ☰
+
+            </button>
+
+        </div>
+
+
+        <!-- MOBILE NAVIGATION -->
+        
+        <div id="mobile-menu"
+             class="hidden border-t border-zinc-800 px-6 py-5 md:hidden">
+
+            <div class="flex flex-col gap-5">
+
+                <a href="{% url 'homepage' %}"
+                   class="text-xs font-bold uppercase tracking-[0.22em] text-[#4e544f] hover:text-[#2f4339]">
+                    Home
+                </a>
+
+                <a href="{% url 'books' %}"
+                   class="text-xs font-bold uppercase tracking-[0.22em] text-[#4e544f] hover:text-[#2f4339]">
+                    Books
+                </a>
+
+                <a href="{% url 'sign_in' %}"
+                   class="text-xs font-bold uppercase tracking-[0.22em] text-[#4e544f] hover:text-[#2f4339]">
+                    Login
+                </a>
+
+                <a href=""
+                   class="text-xs font-bold uppercase tracking-[0.22em] text-[#2f4339]">
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <div>
+        <ul>
+            {% for message in messages %}
+
+                {% if message.tags == 'success' %}
+                    <li style="color: aqua;">{{ message }}</li>
+                {% elif message.tags == 'warning' %}
+                    <li style="color: darkblue;">{{ message }}</li>
+                {% else %}
+                    <li style="color: greenyellow;">{{ message }}</li>
+                {% endif %}
+
+            {% endfor %}
+        </ul>
+  </div>
+
+
+
+    {% block content %}
+
+
+    {% endblock content %}
+
+
+    <!-- FOOTER -->
+    <footer class="mt-20 border-t border-[#d7ded5] bg-[#f8f5f1]">
+
+        <div class="mx-auto max-w-7xl px-6 py-10">
+
+            <div class="flex flex-col justify-between gap-6 md:flex-row">
+
+                <div>
+
+                    <h2 class="text-xl font-black tracking-[0.12em] text-[#171613] uppercase">
+                        BOOK<span class="text-[#2f4339]">REVIEW</span>
+                    </h2>
+
+                    <p class="mt-3 max-w-md text-sm leading-7 text-zinc-500">
+                        Discover books, share your thoughts, and connect
+                        with readers who love great stories.
+                    </p>
+
+                </div>
+
+
+                <div class="text-sm text-zinc-600">
+                    © 2026 BookReview. All rights reserved.
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MOBILE MENU SCRIPT -->
+    <script>
+
+        const menuButton = document.getElementById("menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+    </script>
+
+</body>
+
+</html>
+

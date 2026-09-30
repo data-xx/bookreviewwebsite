@@ -1,0 +1,217 @@
+{% extends 'partials/base.html' %}
+
+{% block content %}
+
+    <!-- HERO -->
+
+    <section class="border-b border-zinc-800">
+
+        <div class="mx-auto max-w-7xl px-6 py-24 lg:py-32">
+
+            <div class="max-w-4xl">
+
+                <p class="text-sm font-bold uppercase tracking-[0.3em] text-red-500">
+                    your next great read starts here
+                </p>
+
+                <h1 class="mt-6 text-5xl font-black leading-tight text-white md:text-7xl">
+
+                    DISCOVER.
+                    <span class="text-red-500">READ.</span>
+                    REVIEW.
+
+                </h1>
+
+                <p class="mt-8 max-w-2xl text-base leading-8 text-zinc-400 md:text-lg">
+
+                    Explore books, discover new authors, and share your
+                    honest thoughts with other readers. Find your next
+                    favorite book through the opinions of fellow readers.
+
+                </p>
+
+                <div class="mt-10 flex flex-wrap gap-4">
+
+                    <a href="{% url 'books' %}"
+                       class="rounded-lg bg-red-600 px-7 py-4 text-sm font-bold uppercase tracking-wider text-white hover:bg-red-700">
+                        Browse Books
+                    </a>
+
+                    <a href="registration.html"
+                       class="rounded-lg border border-zinc-700 px-7 py-4 text-sm font-bold uppercase tracking-wider text-zinc-300 hover:border-red-500 hover:text-red-500">
+                        Join Community
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED BOOKS -->
+
+    <section class="mx-auto max-w-7xl px-6 py-20">
+
+        <div class="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+
+            <div>
+
+                <p class="text-xs font-bold uppercase tracking-[0.3em] text-red-500">
+                    explore our collection
+                </p>
+
+                <h2 class="mt-3 text-3xl font-black text-white">
+                    FEATURED BOOKS
+                </h2>
+
+            </div>
+
+            <a href="{% url 'books' %}"
+               class="text-sm font-bold uppercase tracking-wider text-zinc-400 hover:text-red-500">
+                View All Books →
+            </a>
+
+        </div>
+ 
+
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+            <!-- BOOK CARD 1 -->
+
+            {% for book in books %}
+
+                <article class="group overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+                    <a href="{% url 'book_details' book.id book.title %}">
+
+                        <div class="aspect-[3/4] overflow-hidden">
+
+                        {% if book.cover %}
+
+                        <img
+                        src="{{ book.cover.url }}"
+                        alt="Book cover"
+                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+
+                        {% endif %}
+
+                        </div>
+
+                        <div class="p-5">
+
+                        <p class="text-xs font-bold uppercase text-red-500">
+                            {{ book.release_year }}
+                        </p>
+
+                        <h3 class="mt-2 text-lg font-bold text-white">
+                            {{ book.title }}
+                        </h3>
+
+                        <p class="mt-2 text-sm text-zinc-500">
+                            {{ book.author }}
+                        </p>
+
+                        <a href="book_detail.html"
+                            class="mt-5 inline-block text-xs font-bold text-zinc-300 hover:text-red-500">
+                            {{ book.summary|truncatechars:"50" }}
+                        </a>
+
+                        </div>
+                    </a>
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="border-y border-zinc-800 bg-zinc-900/30">
+
+        <div class="mx-auto max-w-7xl px-6 py-20">
+
+            <div class="mb-12 text-center">
+
+                <p class="text-xs font-bold uppercase tracking-[0.3em] text-red-500">
+                    why bookreview
+                </p>
+
+                <h2 class="mt-3 text-3xl font-black text-white">
+                    A PLACE FOR READERS
+                </h2>
+
+            </div>
+
+
+            <div class="grid gap-8 md:grid-cols-3">
+
+                <div class="rounded-xl border border-zinc-800 bg-zinc-950 p-8">
+
+                    <span class="text-3xl font-black text-red-500">
+                        01
+                    </span>
+
+                    <h3 class="mt-6 text-xl font-bold text-white">
+                        DISCOVER BOOKS
+                    </h3>
+
+                    <p class="mt-4 text-sm leading-7 text-zinc-500">
+                        Browse our collection and discover books
+                        across different genres.
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl border border-zinc-800 bg-zinc-950 p-8">
+
+                    <span class="text-3xl font-black text-red-500">
+                        02
+                    </span>
+
+                    <h3 class="mt-6 text-xl font-bold text-white">
+                        WRITE REVIEWS
+                    </h3>
+
+                    <p class="mt-4 text-sm leading-7 text-zinc-500">
+                        Share your thoughts and help other readers
+                        decide what to read next.
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-xl border border-zinc-800 bg-zinc-950 p-8">
+
+                    <span class="text-3xl font-black text-red-500">
+                        03
+                    </span>
+
+                    <h3 class="mt-6 text-xl font-bold text-white">
+                        CONNECT
+                    </h3>
+
+                    <p class="mt-4 text-sm leading-7 text-zinc-500">
+                        Join a community of readers sharing their
+                        opinions about books.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock content %}
+
+
+  

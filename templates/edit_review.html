@@ -1,0 +1,255 @@
+{% extends "partials/base.html" %}
+
+{% block content %}
+
+    <!-- MAIN CONTENT -->
+    <main class="mx-auto max-w-3xl px-6 py-12">
+
+
+        <!-- BACK LINK -->
+        <div class="mb-8">
+
+            <a href="{% url 'my_review' %}"
+               class="text-sm text-zinc-500 transition hover:text-red-500">
+                ← BACK TO MY REVIEWS
+            </a>
+
+        </div>
+
+
+
+        <!-- PAGE HEADER -->
+        <div class="mb-8">
+
+            <p class="text-xs font-bold uppercase tracking-widest text-red-500">
+                Review Management
+            </p>
+
+            <h1 class="mt-2 text-3xl font-bold uppercase">
+                Edit Your Review
+            </h1>
+
+            <p class="mt-3 text-sm leading-7 text-zinc-500">
+                Update your rating or make changes to your review.
+            </p>
+
+        </div>
+
+
+
+        <!-- BOOK INFORMATION -->
+        <div class="mb-6 rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+
+            <div class="flex gap-5">
+
+                <!-- BOOK COVER -->
+                <div class="h-32 w-22 flex-shrink-0 overflow-hidden rounded-lg">
+
+                    {% if review.book.cover %}
+
+                    <img
+                        src="{{ review.book.cover.url }}"
+                        alt="{{ review.book.title }}"
+                        class="h-full w-full object-cover"
+                    >
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BOOK DETAILS -->
+                <div>
+
+                    <p class="text-xs uppercase tracking-widest text-red-500">
+                       Book
+                    </p>
+
+                    <h2 class="mt-1 text-xl font-bold uppercase">
+                        {{ review.book.title }}
+                    </h2>
+
+                    <p class="mt-1 text-sm text-zinc-500">
+                        {{ review.book.author.name }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EDIT TIME NOTICE -->
+        <div class="mb-6 rounded-xl border border-yellow-900/50 bg-yellow-950/20 p-5">
+
+            <div class="flex gap-4">
+
+                <div class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-yellow-700 text-sm font-bold text-yellow-500">
+                    !
+                </div>
+
+                <div>
+
+                    <h3 class="text-sm font-bold uppercase text-yellow-500">
+                        5-Minute Editing Period
+                    </h3>
+
+                    <p class="mt-2 text-xs leading-6 text-zinc-400">
+                      {{ review.review_text }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EDIT FORM -->
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
+
+            <form action="" method="POST" class="space-y-6">
+
+              {% csrf_token %}
+
+
+                <!-- RATING -->
+                <div>
+
+                    <label
+                        for="rating"
+                        class="mb-2 block text-xs font-bold uppercase tracking-widest text-zinc-400">
+                        Rating
+                    </label>
+
+                    <select
+                        id="rating"
+                        name="rating"
+                        required
+                        class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition focus:border-red-500"
+                    >
+
+                        <option value="5">
+                            5 - Average
+                        </option>
+
+                        <option value="4">
+                            4 - Below Average
+                        </option>
+
+                        <option value="3">
+                            3 - Poor
+                        </option>
+
+                        <option value="2">
+                            2 - Very Poor
+                        </option>
+
+                        <option value="1">
+                            1 - Terrible
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- REVIEW TEXT -->
+                <div>
+
+                    <label
+                        for="review_text"
+                        class="mb-2 block text-xs font-bold uppercase tracking-widest text-zinc-400">
+                        Your Review
+                    </label>
+
+                    <textarea
+                        id="review_text"
+                        name="review_text"
+                        rows="9"
+                        required
+                        class="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm leading-7 text-white outline-none transition focus:border-red-500"
+                    >I really enjoyed reading The Silent Library. The mystery was interesting and the characters were very well written. The ending was also very satisfying and kept me thinking about the story after I finished reading it.</textarea>
+
+                </div>
+
+
+
+                <!-- POSTED DATE -->
+                <div class="border-t border-zinc-800 pt-5">
+
+                    <p class="text-xs text-zinc-600">
+                        Review posted: September 30, 2026 at 10:45 AM
+                    </p>
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+                <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+
+                    <!-- SAVE -->
+                    <button
+                        type="submit"
+                        class="flex-1 rounded-lg bg-red-600 px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-red-500"
+                    >
+                        Save Changes
+                    </button>
+
+
+                    <!-- CANCEL -->
+                    <a
+                        href="{% url 'book_details' review.book.id review.book.title %}"
+                        class="flex-1 rounded-lg border border-zinc-700 px-6 py-3 text-center text-sm font-bold uppercase tracking-widest text-zinc-400 transition hover:border-zinc-500 hover:text-white"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- DELETE OPTION -->
+        <div class="mt-6 rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+                <div>
+
+                    <h3 class="text-sm font-bold uppercase">
+                        Want to remove this review?
+                    </h3>
+
+                    <p class="mt-1 text-xs text-zinc-600">
+                        You can delete your review at any time.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{% url 'delete_review' review.id %}"
+                    class="rounded-lg border border-red-900 px-5 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-red-500 transition hover:bg-red-950/40"
+                >
+                    Delete Review
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+
+{% endblock content %}

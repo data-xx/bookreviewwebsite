@@ -1,0 +1,364 @@
+{% extends "partials/base.html" %}
+
+{% block content %}
+
+    <!-- MAIN -->
+    <main class="mx-auto max-w-6xl px-6 py-12">
+
+        <!-- BACK TO BOOKS -->
+        <div class="mb-10">
+
+            <a href="{% url 'homepage' %}"
+               class="text-sm text-zinc-500 transition hover:text-red-500">
+                ← BACK TO BOOKS
+            </a>
+
+        </div>
+
+
+        <!-- BOOK DETAILS -->
+        <section class="grid gap-10 md:grid-cols-3">
+
+            <!-- BOOK COVER -->
+            <div class="md:col-span-1">
+
+                <div class="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+
+                    <img
+                        src="{{ book.cover.url }}"
+                        alt="Book cover"
+                        class="h-[500px] w-full object-cover"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK INFORMATION -->
+            <div class="md:col-span-2">
+
+                <!-- CATEGORY -->
+                <div class="mb-4">
+
+                    <span class="rounded-full bg-red-950/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-400">
+                        {{ book.category }}
+                    </span>
+
+                </div>
+
+
+                <!-- TITLE -->
+                <h1 class="text-4xl font-bold uppercase leading-tight md:text-5xl">
+                    {{ book.title }}
+                </h1>
+
+
+                <!-- AUTHOR -->
+                <p class="mt-4 text-lg text-zinc-400">
+
+                    By
+
+                    <a href="authors.html"
+                       class="text-red-500 transition hover:text-red-400">
+                        {{ book.author }}
+                    </a>
+
+                </p>
+
+
+                <!-- RATING -->
+                <div class="mt-6 flex flex-wrap items-center gap-4">
+
+                    <div class="text-yellow-400">
+                        ★★★★★
+                    </div>
+
+                    <span class="text-sm text-zinc-400">
+                        4.6 / 5
+                    </span>
+
+                    <span class="text-zinc-700">
+                        |
+                    </span>
+
+                    <span class="text-sm text-zinc-500">
+                        24 Reviews
+                    </span>
+
+                </div>
+
+
+                <!-- BOOK INFORMATION -->
+                <div class="mt-8 grid grid-cols-2 gap-6 border-y border-zinc-800 py-6 md:grid-cols-3">
+
+                    <div>
+
+                        <p class="text-xs uppercase tracking-wider text-zinc-500">
+                            release year
+                        </p>
+
+                        <p class="mt-2 text-sm text-white">
+                            {{ book.release_year }}
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <p class="text-xs uppercase tracking-wider text-zinc-500">
+                            Language
+                        </p>
+
+                        <p class="mt-2 text-sm text-white">
+                            {{ book.language }}
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <p class="text-xs uppercase tracking-wider text-zinc-500">
+                            Category
+                        </p>
+
+                        <p class="mt-2 text-sm text-white">
+                            {{ book.category }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUMMARY -->
+                <div class="mt-8">
+
+                    <h2 class="text-sm font-bold uppercase tracking-widest text-zinc-300">
+                        About This Book
+                    </h2>
+
+                    <p class="mt-4 text-sm leading-7 text-zinc-400">
+                      {{ book.summary }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REVIEWS SECTION -->
+        <section class="mt-16">
+
+            <!-- SECTION HEADER -->
+            <div class="border-b border-zinc-800 pb-5">
+
+                <h2 class="text-2xl font-bold uppercase">
+                    Reader Reviews
+                </h2>
+
+                <p class="mt-2 text-sm text-zinc-500">
+                    See what other readers think about this book.
+                </p>
+
+            </div>
+
+            {% if request.user.is_authenticated%}
+
+            <!-- REVIEW FORM -->
+            <div class="mt-8 rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+
+                <h3 class="text-lg font-bold uppercase">
+                    Write Your Review
+                </h3>
+
+                <p class="mt-2 text-sm text-zinc-500">
+                    Share your thoughts and experience with other readers.
+                </p>
+
+
+                <form  method="POST" class="mt-6">
+
+                    {% csrf_token %}
+
+                    <div class="grid gap-5 md:grid-cols-2">
+
+                        <!-- RATING -->
+                        <div>
+
+                            <label
+                                for="rating"
+                                class="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                                Rating
+                            </label>
+
+                            <select
+                                id="rating"
+                                name="rating"
+                                required
+                                class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition focus:border-red-500"
+                            >
+
+                                <option value="">
+                                    Select a rating
+                                </option>
+
+                                <option value="5">
+                                    5 - Very Good
+                                </option>
+
+                                <option value="4">
+                                    4 - Good
+                                </option>
+
+                                <option value="3">
+                                    3 - Average
+                                </option>
+
+                                <option value="2">
+                                    2 - Below Average
+                                </option>
+
+                                <option value="1">
+                                    1 - Poor
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REVIEW -->
+                    <div class="mt-5">
+
+                        <label
+                            for="review_text"
+
+                            class="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                            Your Review
+                        </label>
+
+                        <textarea
+                            id="review_text"
+                            name="review_text"
+                            rows="6"
+                            required
+                            placeholder="Write your review here..."
+                            class="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm leading-7 text-white placeholder-zinc-600 outline-none transition focus:border-red-500"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <div class="mt-5">
+
+                        <button
+                            type="submit"
+                            class="rounded-lg bg-red-600 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-red-500"
+                        >
+                            Submit Review
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            {% else %}
+ 
+            <!-- LOGIN NOTICE -->
+            <div class="mt-10 rounded-xl border border-red-900/50 bg-red-950/20 p-6">
+
+                <h3 class="font-bold uppercase">
+                    Login Required
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-zinc-400">
+                    You must be logged in to create, edit, or delete a review.
+                </p>
+
+                <a
+                    href="{% url 'sign_in' %}"
+                    class="mt-5 inline-block rounded-lg bg-red-600 px-6 py-3 text-xs font-bold uppercase tracking-wider transition hover:bg-red-500"
+                >
+                    Login
+                </a>
+
+            </div>
+
+            {% endif %}
+
+            <!-- EXISTING REVIEWS -->
+            <div class="mt-10 space-y-6">
+
+                {% for review in reviews %}
+
+                <!-- REVIEW 1 -->
+                <article class="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+
+                    <div class="flex flex-col justify-between gap-4 sm:flex-row">
+
+                        <div>
+                            <h3 class="font-bold">
+                             {{ review.user.username }}
+                            </h3>
+                        </div>
+
+
+                        <div class="text-yellow-400">
+                            {% for star in review.create_star %}
+                                
+                                ⭐
+                            
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <p class="mt-5 text-sm leading-7 text-zinc-400">
+                        {{ review.review_text}}
+                    </p>
+
+
+                    <!-- USER ACTIONS -->
+                    <div class="mt-5 flex gap-5">
+
+                        {% if request.user.is_authenticated and request.user == review.user %}
+                            <a
+                                href="{% url 'edit_review' review.id %}"
+                                class="text-xs font-bold uppercase text-zinc-500 transition hover:text-red-500">
+                                Edit
+                            </a>
+
+                            <a
+                                href="{% url 'delete_review' review.id %}"
+                                class="text-xs font-bold uppercase text-zinc-500 transition hover:text-red-500">
+                                Delete
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+{% endblock content %}
+
+
+   
